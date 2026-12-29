@@ -5,7 +5,7 @@ A PPTX opened in Keynote is not drawn like OPF's preview or PowerPoint. The 0.34
 Keynote's exported images carry a Display P3 profile and an alpha channel. A comparison that ignores the profile reads colors as grayer and a gradient as shifted, and one that drops alpha without compositing reads a transparent fill as opaque. The first pass did both, so its "gradients shift" and "saturated fills grayer" rows are not differences and are not listed; no remaining row about color has evidence that survives the correction.
 
 <!-- native-known:keynote:start -->
-These rows were seen in Keynote 15.1.1 and 16.0, opening the PPTX export of OPF 0.34.0 to 0.38.4.
+These rows were seen in Keynote 15.1.1 and 16.0, opening the PPTX export of OPF 0.34.0 to 0.39.0.
 
 | What the deck has | What an author sees in Keynote | What to do |
 | --- | --- | --- |
@@ -44,6 +44,10 @@ These rows were seen in Keynote 15.1.1 and 16.0, opening the PPTX export of OPF 
 | Picture alt text | Not shown: the image Description is the object name ("OPF image 1"), and Keynote's PowerPoint export writes that name back as the alt | Check the alt text after a round trip through Keynote (not yet tried in Keynote) |
 | Value labels on an area chart | The first and last values are cut off at the plot's edges. Keynote draws the area out to the edges and centers the end labels there | Use a line chart, or put the first and last values in the text (not yet tried in Keynote) |
 | Value labels on a 100% stacked area chart | The labels show each value's share (63%) instead of the value (1,200) | None |
+| Doughnut chart with two series | Only one ring; the second series is not drawn, though Keynote keeps its numbers | Use one doughnut for each series, or a bar chart (not yet tried in Keynote) |
+| Background picture with an opacity | The picture at full strength, over which text can be hard to read | Use a picture that is already pale (not yet tried in Keynote) |
+| Pattern background with see-through colors | The pattern at full strength, behind all text | Use pale colors without transparency (not yet tried in Keynote) |
+| Picture bullet from a wide picture, such as a logo | The bullet as wide as the picture, which pushes the text to the right and can push it off the slide | Use a square picture (not yet tried in Keynote) |
 <!-- native-known:keynote:end -->
 
 Pattern fills are not a difference in Keynote 16.0, and it applies the tight letter spacing of the large display text (`spc` -63 to -283). Its navigator, outline and notes page size were not run, and PowerPoint for Mac was not tested.
